@@ -1,0 +1,31 @@
+game.Players.PlayerAdded:Connect(function(player)
+
+	local leaderstats = Instance.new("Folder")
+	leaderstats.Name = "leaderstats"
+	leaderstats.Parent = player
+
+	local Kills = Instance.new("NumberValue")
+	Kills.Name = "Kills"
+	Kills.Value = 0
+	Kills.Parent = leaderstats
+
+	player.CharacterAdded:Connect(function(character)
+
+		local humanoid = character:WaitForChild("Humanoid")
+
+		humanoid.Died:Connect(function()
+
+			local creatorTag = humanoid:FindFirstChild("creator")
+
+			if creatorTag and creatorTag.Value and creatorTag.Value ~= player then
+
+				local killCredit = creatorTag.Value
+				killCredit.leaderstats.Kills.Value += 1
+
+			end
+
+		end)
+
+	end)
+
+end)
